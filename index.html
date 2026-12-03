@@ -37,5 +37,20 @@
   <body class="bg-light-background text-light-on-background font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var isViteDev = !!document.querySelector('script[src="/@vite/client"]');
+        var rawEntry = document.querySelector('script[src="/src/main.tsx"]');
+        if (isViteDev || !rawEntry) return;
+        function goDocs() {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount > 0) return;
+          var base = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '');
+          window.location.replace(base + '/docs/index.html');
+        }
+        rawEntry.addEventListener('error', goDocs);
+        window.setTimeout(goDocs, 120);
+      })();
+    </script>
   </body>
 </html>
