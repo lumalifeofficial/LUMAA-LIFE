@@ -1,0 +1,6 @@
+{
+  "name": "LUMAA LIFE — Original IP Merch & Stationery",
+  "description": "LUMAA LIFE by LUMAA GROUP — Original IP merchandise, stationery, and lifestyle pre-order storefront with bilingual ZH/EN support, interactive catalog filtering, wishlist, and WhatsApp checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
