@@ -9,7 +9,13 @@ export function useMagnetic<T extends HTMLElement>() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      typeof window === 'undefined' ||
+      (typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ) {
+      return;
+    }
 
     const handleMouseMove = (e: MouseEvent) => {
       const rect = el.getBoundingClientRect();

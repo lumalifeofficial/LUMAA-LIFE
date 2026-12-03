@@ -37,6 +37,10 @@ export function MerchShowcaseSection({
   useEffect(() => {
     const sentinel = sentinelRef.current;
     if (!sentinel) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setVisibleCount(filtered.length);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
